@@ -61,3 +61,14 @@
 	{
 	    printf(" World!\n");
 	}
+
+### 4、更简洁的App启动和App销毁调用函数 -- 静态变量
+	
+	static struct App {
+	    App(){
+	        printf("init");
+	    };
+	    ~App(){
+	        printf("end");
+	    };
+	}sg_App;
