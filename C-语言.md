@@ -94,4 +94,5 @@
  
 [explicit](http://www.cnblogs.com/ymy124/p/3632634.html)
      
+**详见 LearnBoost/tss.cpp**
       
