@@ -96,3 +96,113 @@
      
 **详见 LearnBoost/tss.cpp**
       
+### 6、Apple Mach-O Linker (Id) Error 
+> Linker command failed with exit code 1 (use -v to  see invocation)
+     
+
+1. .hpp .h 文件define变量  **.h 文件只能声明变量和函数**
+
+
+### 7、Map 用法
+
+[C++中的STL中map用法详解](http://www.cnblogs.com/fnlingnzb-learner/p/5833051.html)
+
+
+### 8、C++中inl文件的妙用
+  > inl文件介绍 
+  
+  > inl文件是内联函数的源文件。内联函数通常在C++头文件中实现，但是当C++头文件中内联函数过多的情况下，我们想使头文件看起来简洁点，能不能像普通函数那样将内联函数声明和函数定义放在头文件和实现文件中呢？当然答案是肯定的，具体做法将是：将内联函数的具体实现放在inl文件中，然后在该头文件末尾使用#include引入该inl文件.  [C++中inl文件的妙用](http://hahaya.github.io/inline-file-in-cplusplus/)
+  
+ **__inl.hpp**
+ 		
+ 		#ifndef __inl_hpp
+		#define __inl_hpp
+		
+		#include <stdio.h>
+		
+		template <typename T>
+		T maxValue(T& t1, T& t2);
+		
+		#include "__inl.inl"
+		
+		#endif /* __inl_hpp */
+		
+
+		
+**__inl.inl**
+
+
+		#include "__inl.hpp"
+		
+		template <typename T>
+		T maxValue(T& t1, T& t2){
+		    return t1 > t2 ? t1 : t2;
+		}
+	
+**main.c**
+
+		 int a=5;
+	    int b=10;
+	    int ret1 = maxValue(a, b);
+	    std::cout << ret1 << std::endl;
+ 
+ ### 8、 C++ virtual 的使用
+ > 在面向对象的C++语言中，虚函数（virtual function）是一个非常重要的概念。因为它充分体现了面向对象思想中的继承和多态性这两大特性。虚函数最关键的特点是“动态联编”，它可以在运行时判断指针指向的对象，并自动调用相应的函数。
+ 	
+ 	class Parent {
+	public:
+	    void f();
+	    virtual void g();
+	};
+
+	class Child : public Parent {	    
+	public:
+	    void f();
+	    void g();
+	};
+	
+	
+	
+	#include "__Virtual.hpp"
+
+
+	void Parent::f(){
+	    printf("Parent %s-%d\n",__FUNCTION__,__LINE__);
+	}
+	
+	void Parent::g(){
+	    printf("Parent %s-%d\n",__FUNCTION__,__LINE__);
+	}
+	
+	void Child::f(){
+	    printf("Child %s-%d\n",__FUNCTION__,__LINE__);
+	}
+	
+	void Child::g(){
+	    printf("Child %s-%d\n",__FUNCTION__,__LINE__);
+	}
+	
+	void testVirtual(){
+	    
+	    Parent *p;
+	    
+	    Parent p1;
+	    Child c1;
+	    
+	    if (getchar() == 'c') {
+	        p = &c1;
+	    }else{
+	        p = &p1;
+	    }
+	    
+	    p->f();
+	    p->g();
+	}
+
+### 9、C++ 扩展 混编 C语言代码
+	#include <sys/cdefs.h> 
+	
+	__BEGIN_DECLS
+	void ENABLE_ASSERT();
+	__END_DECLS
+
